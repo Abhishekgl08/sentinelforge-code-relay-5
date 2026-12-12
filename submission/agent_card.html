@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; font-size: 9.2pt; line-height: 1.32; }
+  .header { border-bottom: 2px solid #1e293b; padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .header h1 { font-size: 14pt; font-weight: 800; color: #0f172a; }
+  .header .sub { font-size: 8.5pt; color: #475569; font-weight: 600; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; background: #f1f5f9; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; font-size: 8.5pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 7px; }
+  .box.full { grid-column: 1 / -1; }
+  .box h3 { font-size: 8.3pt; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+  .box p { font-size: 8.4pt; color: #1e293b; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>AgentCard · Agentic AI &amp; Automation</h1>
+      <div class="sub">Code Relay 5.0 · IIT Bhubaneswar · TrueForge Track</div>
+    </div>
+    <div class="sub">1-Page Mandatory Summary</div>
+  </div>
+
+  <div class="meta">
+    <div><strong>Team Name:</strong> Abhishek G L</div>
+    <div><strong>Org / College:</strong> Cyient Ltd / Sapthagiri College of Engineering, Bengaluru</div>
+    <div><strong>Members (2):</strong> Abhishek G L (Lead), Deepika J</div>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <h3>01 · Agent Name &amp; Sub-Track</h3>
+      <p><strong>SentinelForge</strong> — Incident Response Agent</p>
+    </div>
+    <div class="box">
+      <h3>02 · The Job (One Sentence)</h3>
+      <p>Investigates production outages across logs, commits, and memory, verifies a fix in a sandbox, pauses for human approval, and delivers a &lt;2-minute incident report.</p>
+    </div>
+    <div class="box">
+      <h3>03 · Trigger</h3>
+      <p>Webhook alert from PagerDuty/Prometheus (e.g., 5xx spike &gt; 5%, OOMKills, or 429 storm) or manual SRE trigger in Mission Control.</p>
+    </div>
+    <div class="box">
+      <h3>04 · Expected Run Length</h3>
+      <p>6 steps across ~15–45 seconds automated triage + human approval pause + &lt;2 minutes total to actionable report.</p>
+    </div>
+    <div class="box">
+      <h3>05 · Model(s) &amp; Why</h3>
+      <p>Groq <code>openai/gpt-oss-120b</code> via 12-key rotator (free tier, auto-rotates on 429) for root-cause synthesis, with local fallback if offline.</p>
+    </div>
+    <div class="box">
+      <h3>06 · Tools &amp; Skills Used (2+ Sources)</h3>
+      <p><code>metrics-mcp</code>, <code>log-stream-mcp</code> (fallback), <code>github-mcp</code> (commit diffs), <code>deploy-mcp</code> / <code>k8s-mcp</code>, and custom <code>incident-triage</code> Skill.</p>
+    </div>
+    <div class="box full">
+      <h3>07 · Agent Design Patterns Used (6 / 6 TrueForge Capabilities)</h3>
+      <p><strong>Tool Approval (Compulsory):</strong> Gates Step 5 rollback/patch; without it, agent could mutate prod blindly. <strong>Context Engineering:</strong> Compacts 5,200+ log lines by 99.9% in Step 1; without it, logs overflow context. <strong>Sub-Agents:</strong> Parallel LogForensics, CodeDiff, MemoryRunbook in Step 3; without it, triage is slow &amp; noisy. <strong>Memory:</strong> Reads/writes <code>memory/incidents.json</code>; without it, recurring outages repeat triage. <strong>MCP Tools:</strong> Live observability &amp; diff access; without it, agent guesses. <strong>Sandbox:</strong> Runs <code>verify_repro.js</code> in Step 4; without it, fixes are unverified.</p>
+    </div>
+    <div class="box">
+      <h3>08 · Irreversible Actions Gated by Approval</h3>
+      <p>Step 5 hard pause (<code>AWAITING_APPROVAL</code>) before <code>git_revert_and_rollout</code>, <code>k8s_mcp.patch_env_and_restart</code>, or <code>enable_circuit_breaker</code>.</p>
+    </div>
+    <div class="box">
+      <h3>09 · Sub-Agents &amp; Their Roles</h3>
+      <p><strong>LogForensics:</strong> Extracts error signature &amp; user impact. <strong>CodeDiff:</strong> Pinpoints suspect commit &amp; diff. <strong>MemoryRunbook:</strong> Surfaces prior resolutions &amp; confidence boost.</p>
+    </div>
+    <div class="box">
+      <h3>10 · What Memory Stores Between Runs</h3>
+      <p>Stores service, incident ID, root-cause commit, tool executed, and human decision (Approved/Rejected) in <code>memory/incidents.json</code>, boosting future confidence to 97%.</p>
+    </div>
+    <div class="box">
+      <h3>11 · What the Final Report Shows (&lt;2 Min)</h3>
+      <p>Headline status &amp; duration, root-cause commit/file, log compaction stats, sandbox pass result, human approval audit trail, post-fix metrics, and Markdown export.</p>
+    </div>
+    <div class="box full">
+      <h3>12 · Top 3 Failure Modes &amp; Agent Response</h3>
+      <p><strong>1) Primary MCP 503 Timeout:</strong> Catches error, logs recovery, falls back to <code>log-stream-mcp</code>. <strong>2) Log Context Overflow:</strong> Compacts 5,200+ lines to deduplicated signatures before LLM call. <strong>3) Sandbox Fail / Human Reject:</strong> Halts mutation, escalates evidence bundle to service owner, records decision.</p>
+    </div>
+    <div class="box">
+      <h3>13 · Data Used</h3>
+      <p>100% synthetic production logs (5,200+ lines/incident), synthetic git diffs, and synthetic incident memory—zero PII or real credentials.</p>
+    </div>
+    <div class="box">
+      <h3>14 · Framework &amp; Interface</h3>
+      <p>TrueForge-aligned Node.js Orchestrator + SRE Mission Control Web Dashboard (HTTP API + live timeline + 1-click Approval UI).</p>
+    </div>
+  </div>
+</body>
+</html>

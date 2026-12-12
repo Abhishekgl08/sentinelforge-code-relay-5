@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelForge — Autonomous Incident Commander</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-3 w-3 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h1 class="text-2xl font-bold tracking-tight text-white">SentinelForge</h1>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            TrueForge Harness · Agentic AI &amp; Automation
+          </span>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">
+          Autonomous 6-step production incident triage, sandboxed verification, compulsory human approval &amp; &lt;2-min executive reporting
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="liveHealthPill" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-900 border border-slate-700 text-slate-300">
+          Target :3457 · checking...
+        </span>
+        <button id="resetLiveBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 transition cursor-pointer">
+          Reset Live Buggy Repo
+        </button>
+        <button id="resetMemoryBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">
+          Reset Memory
+        </button>
+      </div>
+    </header>
+
+    <!-- TrueForge Capabilities Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="capabilityBadges">
+      <!-- populated by JS -->
+    </section>
+
+    <!-- Trigger Panel -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex-1 min-w-[260px]">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Select Production Incident Alert
+          </label>
+          <select id="incidentSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+          <input type="checkbox" id="simulateFailureChk" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          <span>Simulate Primary MCP Tool Failure (503 Recovery)</span>
+        </label>
+        <button id="launchBtn" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition cursor-pointer">
+          Trigger Agent Run
+        </button>
+      </div>
+      <p id="incidentDesc" class="text-xs text-slate-400"></p>
+    </section>
+
+    <!-- Approval Gate Banner (only visible when AWAITING_APPROVAL) -->
+    <section id="approvalPanel" class="hidden bg-amber-950/40 border-2 border-amber-500/70 rounded-xl p-5 space-y-4 shadow-xl shadow-amber-950/30">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 text-xs font-bold uppercase rounded bg-amber-500 text-slate-950">
+            Paused · Human Tool Approval Required
+          </span>
+          <h2 class="text-lg font-bold text-amber-200" id="approvalToolName"></h2>
+        </div>
+        <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-900 text-emerald-300 border border-emerald-500/30" id="approvalConfidence"></span>
+      </div>
+
+      <p class="text-sm text-slate-200" id="approvalDesc"></p>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3 space-y-1.5">
+          <div class="font-semibold text-amber-300 uppercase tracking-wider">Blast Radius &amp; Rollback Plan</div>
+          <p class="text-slate-300" id="approvalBlast"></p>
+          <p class="text-slate-400" id="approvalRollback"></p>
+          <pre class="mt-2 p-2 rounded bg-slate-900 text-indigo-300 overflow-x-auto font-mono" id="approvalArgs"></pre>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3 space-y-1.5">
+          <div class="font-semibold text-rose-300 uppercase tracking-wider">Suspect Code Diff &amp; Sandbox Result</div>
+          <pre class="p-2 rounded bg-slate-900 text-slate-200 overflow-x-auto font-mono text-[11px]" id="approvalDiff"></pre>
+          <p class="text-emerald-300 font-medium pt-1" id="approvalSandbox"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <input id="approvalNote" type="text" placeholder="Optional SRE note (e.g., LGTM, verified sandbox pass)" class="flex-1 min-w-[220px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+        <button id="approveBtn" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition cursor-pointer">
+          Approve &amp; Execute Action
+        </button>
+        <button id="rejectBtn" class="px-4 py-2.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-semibold text-sm transition cursor-pointer">
+          Reject &amp; Escalate
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Left: Timeline & Steps -->
+      <div class="lg:col-span-7 space-y-6">
+        <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Live Agent Execution Timeline</h2>
+            <span id="runStatusBadge" class="text-xs font-mono px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">IDLE</span>
+          </div>
+          <div id="timelineList" class="space-y-2 max-h-[380px] overflow-y-auto pr-1 text-xs font-mono">
+            <div class="text-slate-500 py-8 text-center">Select an incident above and click "Trigger Agent Run" to watch SentinelForge investigate.</div>
+          </div>
+        </section>
+
+        <!-- Executive Report (<2 min) -->
+        <section id="reportPanel" class="hidden bg-emerald-950/20 border border-emerald-500/40 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">&lt;2-Minute Executive Incident Report</span>
+              <h3 class="text-lg font-bold text-white" id="reportHeadline"></h3>
+            </div>
+            <button id="copyReportBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 transition">
+              Copy Markdown
+            </button>
+          </div>
+          <pre id="reportMarkdown" class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-200 whitespace-pre-wrap font-mono"></pre>
+        </section>
+      </div>
+
+      <!-- Right: Context Engineering, Sub-Agents, Memory -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Context Engineering -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Context Engineering (Log Compaction)</h2>
+          <div id="contextBox" class="text-xs text-slate-400">Waiting for run...</div>
+        </section>
+
+        <!-- Sub-Agents & Groq LLM -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Parallel Sub-Agents &amp; Groq LLM</h2>
+          <div id="subAgentsBox" class="space-y-2 text-xs text-slate-400">Waiting for run...</div>
+          <div id="groqBox" class="hidden p-2.5 rounded-lg bg-indigo-950/30 border border-indigo-500/40 text-xs text-indigo-100 whitespace-pre-wrap"></div>
+        </section>
+
+        <!-- Persistent Memory -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Persistent Incident Memory</h2>
+          <div id="memoryBox" class="space-y-2 text-xs text-slate-400 max-h-48 overflow-y-auto">No past incidents recorded yet.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_CAPABILITIES = [
+      'Tool Approval (Compulsory)',
+      'Context Engineering',
+      'MCP Tools & Skills',
+      'Sub-Agents',
+      'Memory',
+      'Sandboxed Code Execution'
+    ];
+
+    let incidents = [];
+    let currentRunId = null;
+    let pollTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function renderCapabilities(active = []) {
+      el('capabilityBadges').innerHTML = ALL_CAPABILITIES.map((cap) => {
+        const on = active.includes(cap);
+        return `<div class="px-2.5 py-2 rounded-lg border text-[11px] font-medium flex items-center gap-1.5 ${
+          on ? 'bg-indigo-950/60 border-indigo-500/60 text-indigo-200' : 'bg-slate-900/50 border-slate-800 text-slate-500'
+        }">
+          <span class="h-2 w-2 rounded-full ${on ? 'bg-emerald-400' : 'bg-slate-700'}"></span>
+          <span class="truncate">${cap}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderMemory(history = []) {
+      if (!history.length) {
+        el('memoryBox').innerHTML = '<div class="text-slate-500">Memory empty. Resolve an incident to teach SentinelForge.</div>';
+        return;
+      }
+      el('memoryBox').innerHTML = history.map((h) => `
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-0.5">
+          <div class="flex justify-between text-slate-200 font-semibold">
+            <span>${h.incidentId} · ${h.service}</span>
+            <span class="${h.decision.includes('APPROVED') ? 'text-emerald-400' : 'text-amber-400'}">${h.decision}</span>
+          </div>
+          <div class="text-slate-400">${h.rootCause}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateLivePill(liveState) {
+      if (!liveState || !liveState.health) return;
+      const h = liveState.health;
+      const ok = h.httpStatus === 200;
+      const pill = el('liveHealthPill');
+      pill.textContent = `Target :3457 · HTTP ${h.httpStatus} (${ok ? 'HEALTHY' : 'DEGRADED'}) · ${liveState.headHash}`;
+      pill.className = `px-3 py-1.5 text-xs font-mono rounded-lg border ${
+        ok ? 'bg-emerald-950/50 border-emerald-500/50 text-emerald-300' : 'bg-rose-950/50 border-rose-500/50 text-rose-300'
+      }`;
+    }
+
+    async function loadInitial() {
+      renderCapabilities([]);
+      const res = await fetch('/api/incidents');
+      const data = await res.json();
+      incidents = data.incidents;
+      updateLivePill(data.liveState);
+      renderMemory(data.memory.history);
+
+      el('incidentSelect').innerHTML = incidents.map((inc) =>
+        `<option value="${inc.id}">${inc.id} [${inc.severity}] — ${inc.title}</option>`
+      ).join('');
+      updateIncidentMeta();
+    }
+
+    function updateIncidentMeta() {
+      const inc = incidents.find((i) => i.id === el('incidentSelect').value);
+      if (!inc) return;
+      el('incidentDesc').textContent = `${inc.summary} (${inc.affectedUsers})`;
+      el('simulateFailureChk').checked = Boolean(inc.defaultSimulateFailure);
+    }
+
+    el('incidentSelect').addEventListener('change', updateIncidentMeta);
+
+    el('launchBtn').addEventListener('click', async () => {
+      const incidentId = el('incidentSelect').value;
+      const simulateFailure = el('simulateFailureChk').checked;
+      el('reportPanel').classList.add('hidden');
+      el('approvalPanel').classList.add('hidden');
+
+      const res = await fetch('/api/runs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ incidentId, simulateFailure })
+      });
+      const run = await res.json();
+      currentRunId = run.runId;
+      renderRun(run);
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pollRun, 350);
+    });
+
+    async function pollRun() {
+      if (!currentRunId) return;
+      const res = await fetch(`/api/runs/${currentRunId}`);
+      const run = await res.json();
+      renderRun(run);
+      if (['AWAITING_APPROVAL', 'COMPLETED', 'ESCALATED', 'FAILED'].includes(run.status)) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        if (['COMPLETED', 'ESCALATED'].includes(run.status)) {
+          const memRes = await fetch('/api/incidents');
+          const memData = await memRes.json();
+          renderMemory(memData.memory.history);
+        }
+      }
+    }
+
+    function renderRun(run) {
+      renderCapabilities(run.capabilitiesUsed || []);
+      el('runStatusBadge').textContent = run.status;
+
+      const colorMap = {
+        info: 'border-slate-800 text-slate-300',
+        success: 'border-emerald-500/40 text-emerald-300 bg-emerald-950/20',
+        warn: 'border-amber-500/50 text-amber-200 bg-amber-950/25',
+        error: 'border-rose-500/50 text-rose-300 bg-rose-950/25'
+      };
+
+      el('timelineList').innerHTML = run.timeline.map((t) => `
+        <div class="p-2.5 rounded-lg border ${colorMap[t.status] || colorMap.info}">
+          <span class="text-slate-500">[${t.stage}]</span> ${t.message}
+        </div>
+      `).join('');
+
+      if (run.contextStats) {
+        const c = run.contextStats;
+        el('contextBox').innerHTML = `
+          <div class="grid grid-cols-3 gap-2 text-center mb-2">
+            <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-slate-400">Raw Logs</div><div class="text-white font-bold">${c.rawLines} lines (${c.rawKB} KB)</div></div>
+            <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-slate-400">Compacted</div><div class="text-emerald-300 font-bold">${c.compactedLines} lines (${c.compactedKB} KB)</div></div>
+            <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-slate-400">Saved</div><div class="text-indigo-300 font-bold">${c.reductionPct}%</div></div>
+          </div>
+          <pre class="bg-slate-950 p-2 rounded border border-slate-800 text-[11px] overflow-x-auto text-slate-300">${c.preview.join('\n')}</pre>
+        `;
+      }
+
+      if (run.subAgents && Object.keys(run.subAgents).length) {
+        const s = run.subAgents;
+        el('subAgentsBox').innerHTML = `
+          <div class="p-2.5 rounded bg-slate-950 border border-slate-800"><span class="font-semibold text-indigo-300">${s.logForensics.role}:</span> ${s.logForensics.finding}</div>
+          <div class="p-2.5 rounded bg-slate-950 border border-slate-800"><span class="font-semibold text-indigo-300">${s.codeDiff.role}:</span> Commit <code>${s.codeDiff.commit}</code> in <code>${s.codeDiff.file}</code></div>
+          <div class="p-2.5 rounded bg-slate-950 border border-slate-800"><span class="font-semibold ${s.memoryRunbook.hit ? 'text-emerald-300' : 'text-indigo-300'}">${s.memoryRunbook.role}:</span> ${s.memoryRunbook.summary}</div>
+        `;
+      }
+
+      if (run.llmAnalysis) {
+        el('groqBox').classList.remove('hidden');
+        const la = run.llmAnalysis;
+        const badge = la.provider === 'groq'
+          ? `Groq ${la.model} (Key #${la.keyIndexUsed}/${la.totalKeysInPool})`
+          : la.provider;
+        el('groqBox').textContent = `[${badge}]\n${la.diagnosis}`;
+      } else {
+        el('groqBox').classList.add('hidden');
+      }
+
+      if (run.status === 'AWAITING_APPROVAL' && run.pendingApproval) {
+        el('approvalPanel').classList.remove('hidden');
+        el('approvalToolName').textContent = run.pendingApproval.tool;
+        el('approvalConfidence').textContent = `Confidence: ${run.pendingApproval.confidence}`;
+        el('approvalDesc').textContent = run.pendingApproval.description;
+        el('approvalBlast').textContent = `Blast Radius: ${run.pendingApproval.blastRadius}`;
+        el('approvalRollback').textContent = `Rollback: ${run.pendingApproval.rollbackPlan}`;
+        el('approvalArgs').textContent = JSON.stringify(run.pendingApproval.args, null, 2);
+        el('approvalDiff').textContent = run.subAgents.codeDiff.diff;
+        el('approvalSandbox').textContent = `Sandbox: ${run.sandboxResult.verifyDetail}`;
+      } else {
+        el('approvalPanel').classList.add('hidden');
+      }
+
+      if (run.report) {
+        el('reportPanel').classList.remove('hidden');
+        el('reportHeadline').textContent = run.report.headline;
+        el('reportMarkdown').textContent = run.report.markdown;
+      }
+    }
+
+    async function sendDecision(approved) {
+      if (!currentRunId) return;
+      const note = el('approvalNote').value;
+      const res = await fetch(`/api/runs/${currentRunId}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved, note })
+      });
+      const run = await res.json();
+      renderRun(run);
+      if (run.liveState) updateLivePill(run.liveState);
+      const memRes = await fetch('/api/incidents');
+      const memData = await memRes.json();
+      updateLivePill(memData.liveState);
+      renderMemory(memData.memory.history);
+    }
+
+    el('resetLiveBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/live/reset', { method: 'POST' });
+      const data = await res.json();
+      updateLivePill(data.liveState);
+    });
+
+    el('approveBtn').addEventListener('click', () => sendDecision(true));
+    el('rejectBtn').addEventListener('click', () => sendDecision(false));
+
+    el('copyReportBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(el('reportMarkdown').textContent);
+      el('copyReportBtn').textContent = 'Copied!';
+      setTimeout(() => { el('copyReportBtn').textContent = 'Copy Markdown'; }, 1500);
+    });
+
+    el('resetMemoryBtn').addEventListener('click', async () => {
+      await fetch('/api/memory/reset', { method: 'POST' });
+      const res = await fetch('/api/incidents');
+      const data = await res.json();
+      renderMemory(data.memory.history);
+    });
+
+    loadInitial();
+  </script>
+</body>
+</html>

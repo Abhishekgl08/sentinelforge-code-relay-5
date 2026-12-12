@@ -1,0 +1,6 @@
+.env
+node_modules/
+memory/
+data/logs/
+target-service/
+*.log

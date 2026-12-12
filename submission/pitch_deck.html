@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; }
+  .slide { width: 1280px; height: 720px; padding: 52px 64px; page-break-after: always; position: relative; background: radial-gradient(circle at top right, #172554 0%, #090d16 55%); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .slide:last-child { page-break-after: auto; }
+  .tag { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #818cf8; }
+  h1 { font-size: 52px; font-weight: 800; color: #ffffff; line-height: 1.12; margin-top: 12px; }
+  h2 { font-size: 36px; font-weight: 800; color: #ffffff; margin-top: 6px; }
+  p.lead { font-size: 20px; color: #cbd5e1; line-height: 1.5; margin-top: 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 22px; }
+  .card { background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+  .card h3 { font-size: 18px; color: #93c5fd; margin-bottom: 8px; }
+  .card p, .card li { font-size: 15px; color: #cbd5e1; line-height: 1.48; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin-top: 24px; }
+  .step { flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px 12px; }
+  .step.highlight { border-color: #f59e0b; background: rgba(120, 53, 15, 0.25); }
+  .step .num { font-size: 12px; font-weight: 800; color: #818cf8; }
+  .step.highlight .num { color: #fbbf24; }
+  .step h4 { font-size: 15px; color: #fff; margin: 6px 0; }
+  .step p { font-size: 13px; color: #94a3b8; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  th, td { border: 1px solid #1e293b; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #93c5fd; font-weight: 700; }
+  td { background: rgba(15, 23, 42, 0.75); color: #e2e8f0; }
+  .footer { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; padding-top: 12px; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc; font-size: 13px; font-weight: 600; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide">
+  <div>
+    <span class="pill">Code Relay 5.0 · IIT Bhubaneswar</span>
+    <span class="pill">Web2 · Agentic AI &amp; Automation (TrueForge)</span>
+    <h1 style="margin-top: 44px;">SentinelForge</h1>
+    <p class="lead" style="font-size: 26px; color: #93c5fd;">Autonomous Production Incident &amp; Rollback Commander</p>
+    <p class="lead" style="max-width: 860px;">A 6-step TrueForge agent that triages 5,000+ production log lines, correlates suspect commits, verifies fixes in a sandbox, pauses for compulsory Human Approval, and delivers an actionable &lt;2-minute incident report.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Team Name</h3><p>Abhishek G L</p></div>
+    <div class="card"><h3>Domain &amp; Track</h3><p>Web2 · Agentic AI &amp; Automation</p></div>
+    <div class="card"><h3>Submission Tier</h3><p>Working Prototype + Pitch Deck + AgentCard</p></div>
+  </div>
+  <div class="footer"><span>Web and Design Society (WebnD), IIT Bhubaneswar</span><span>Round 1 Submission · 1 / 9</span></div>
+</div>
+
+<!-- Slide 2: Problem Statement -->
+<div class="slide">
+  <div>
+    <span class="tag">01 · Problem Statement</span>
+    <h2>2 AM Production Outages Cost Minutes We Don't Have</h2>
+    <p class="lead">On-call engineers spend 30–60 minutes manually correlating logs, recent deploys, metrics, and Slack runbooks before taking a single safe action.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Who Faces It</h3>
+        <p>SREs, backend engineers, and startup DevOps teams handling SEV-1/SEV-2 alerts across microservices—multiple times every week.</p>
+      </div>
+      <div class="card">
+        <h3>Why It Matters</h3>
+        <p>Every minute of checkout or auth downtime directly burns revenue and breaches SLAs. 70%+ of incidents stem from recent config or code changes.</p>
+      </div>
+      <div class="card">
+        <h3>Why Chatbots Fail</h3>
+        <p>Generic Q&amp;A bots cannot compact 5,000+ log lines, verify a fix in a sandbox, or safely pause before an irreversible <code>git revert</code>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Problem Statement</span><span>2 / 9</span></div>
+</div>
+
+<!-- Slide 3: Agent Workflow -->
+<div class="slide">
+  <div>
+    <span class="tag">02 · Product Idea &amp; Agent Workflow</span>
+    <h2>6-Step Autonomous Triage With Safe Human Control</h2>
+    <p class="lead">From alert webhook to verified rollback and &lt;2-minute executive brief—without blind production mutations.</p>
+    <div class="flow">
+      <div class="step"><div class="num">STEP 01</div><h4>Alert + Log Compaction</h4><p>Ingests 5,200+ raw log lines; Context Engineering compacts noise by 99.9%.</p></div>
+      <div class="step"><div class="num">STEP 02</div><h4>MCP Tools + Fallback</h4><p>Queries Metrics &amp; GitHub MCPs; auto-recovers on 503 via Log Stream fallback.</p></div>
+      <div class="step"><div class="num">STEP 03</div><h4>Parallel Sub-Agents</h4><p>LogForensics, CodeDiff &amp; MemoryRunbook agents correlate root cause.</p></div>
+      <div class="step"><div class="num">STEP 04</div><h4>Sandbox Verification</h4><p>Runs isolated repro &amp; patch check before proposing any fix.</p></div>
+      <div class="step highlight"><div class="num">STEP 05 (GATE)</div><h4>Human Approval</h4><p>Hard pause before irreversible rollback; shows blast radius &amp; diff.</p></div>
+      <div class="step"><div class="num">STEP 06</div><h4>&lt;2m Report + Memory</h4><p>Executes approved fix, verifies 200 OK, updates Memory.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Agent Workflow</span><span>3 / 9</span></div>
+</div>
+
+<!-- Slide 4: Architecture -->
+<div class="slide">
+  <div>
+    <span class="tag">03 · System Architecture</span>
+    <h2>Model &rarr; MCP Tools &rarr; TrueForge Layers &rarr; SRE UI</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Interface &amp; Control Plane</h3>
+        <ul>
+          <li><strong>SRE Mission Control UI:</strong> Live 6-step timeline, Context Compaction meter, Approval Gate modal, &lt;2-min Markdown report export.</li>
+          <li><strong>TrueForge SDK / HTTP API:</strong> REST endpoints for webhook triggers and blocking approval resolution.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. TrueForge Harness Layers</h3>
+        <ul>
+          <li><strong>Tool Approval Middleware:</strong> Intercepts irreversible tools (<code>git_revert</code>, <code>k8s_patch</code>, <code>circuit_breaker</code>).</li>
+          <li><strong>Context &amp; Memory Store:</strong> Log deduplicator + persistent <code>memory/incidents.json</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. MCP Tools &amp; Custom Skills</h3>
+        <ul>
+          <li><code>metrics-mcp</code> &amp; <code>log-stream-mcp</code> (with automatic fallback)</li>
+          <li><code>github-mcp</code> (commit &amp; diff inspection)</li>
+          <li><code>deploy-mcp</code> / <code>k8s-mcp</code> (gated behind approval)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. Reasoning &amp; Sandbox</h3>
+        <ul>
+          <li><strong>Model Strategy:</strong> Real Groq LLM (<code>openai/gpt-oss-120b</code> via multi-key rotator) for root-cause synthesis, with deterministic fallback if offline.</li>
+          <li><strong>Isolated Sandbox:</strong> Child-process verification (<code>sandbox/verify_repro.js</code>) + live Git microservice health probe (<code>503 &rarr; 200 OK</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Architecture</span><span>4 / 9</span></div>
+</div>
+
+<!-- Slide 5: TrueForge Capability Map -->
+<div class="slide">
+  <div>
+    <span class="tag">04 · TrueForge Capability Map (6 / 6 Implemented)</span>
+    <h2>Every Capability Solves a Concrete Failure Point</h2>
+    <table>
+      <thead>
+        <tr><th>TrueForge Capability</th><th>Where Used in SentinelForge</th><th>Why Agent Fails Without It</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Tool Approval (Compulsory)</strong></td><td>Step 5 before <code>git_revert_and_rollout</code>, <code>patch_env_and_restart</code>, or <code>enable_circuit_breaker</code></td><td>Unchecked agent could revert the wrong commit or restart healthy prod pods.</td></tr>
+        <tr><td><strong>2. Context Engineering</strong></td><td>Step 1 log ingestion (compacts 5,200+ lines / 360 KB &rarr; 22 lines / 99.9% saved)</td><td>Raw production logs overflow context windows and hide the real stack trace.</td></tr>
+        <tr><td><strong>3. Sub-Agents</strong></td><td>Step 3 parallel <code>LogForensics</code>, <code>CodeDiff</code>, and <code>MemoryRunbook</code></td><td>Single-prompt sequential triage is too slow and mixes unrelated context.</td></tr>
+        <tr><td><strong>4. Memory</strong></td><td>Step 3 lookup &amp; Step 6 persistence in <code>memory/incidents.json</code></td><td>Agent repeats identical investigations for recurring outages every week.</td></tr>
+        <tr><td><strong>5. MCP Tools &amp; Skills</strong></td><td>Step 2 &amp; 6 across Logs, Metrics, GitHub, and Deploy MCPs</td><td>Agent has no live observability or code diff access—reduced to guessing.</td></tr>
+        <tr><td><strong>6. Sandboxed Execution</strong></td><td>Step 4 isolated <code>verify_repro.js</code> reproduction &amp; patch check</td><td>Agent proposes unverified fixes without proving the rollback resolves the bug.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>SentinelForge · TrueForge Capability Map</span><span>5 / 9</span></div>
+</div>
+
+<!-- Slide 6: Failure Drill -->
+<div class="slide">
+  <div>
+    <span class="tag">05 · Failure Drill (Safety &amp; Resilience)</span>
+    <h2>Top 3 Failure Modes &amp; Deterministic Recovery</h2>
+    <div class="grid3">
+      <div class="card" style="border-color: #f59e0b;">
+        <h3>1. Primary MCP Tool Timeout (503)</h3>
+        <p><strong>Failure:</strong> <code>metrics-mcp</code> returns 503 during traffic spikes.</p>
+        <p style="margin-top: 10px;"><strong>Agent Response:</strong> Catches error, logs <code>FAILURE_RECOVERY</code>, backs off, and falls back to <code>log-stream-mcp</code> to compute error-burst rate directly.</p>
+      </div>
+      <div class="card" style="border-color: #6366f1;">
+        <h3>2. Log Volume Context Overflow</h3>
+        <p><strong>Failure:</strong> Production service dumps 5,000–50,000+ lines during a crash loop.</p>
+        <p style="margin-top: 10px;"><strong>Agent Response:</strong> Context Engineering strips healthy <code>/healthz</code> noise and groups identical error signatures before any LLM call.</p>
+      </div>
+      <div class="card" style="border-color: #ef4444;">
+        <h3>3. Low Confidence / Rejected Fix</h3>
+        <p><strong>Failure:</strong> Sandbox check fails or on-call SRE clicks <em>Reject &amp; Escalate</em>.</p>
+        <p style="margin-top: 10px;"><strong>Agent Response:</strong> Blocks all production mutations, bundles compacted evidence, escalates to service owner, and logs decision to Memory.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Failure Drill</span><span>6 / 9</span></div>
+</div>
+
+<!-- Slide 7: How Unique Is It? -->
+<div class="slide">
+  <div>
+    <span class="tag">06 · Differentiation</span>
+    <h2>Why SentinelForge Beats Existing Tools</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Where Existing Tools Fall Short</h3>
+        <ul>
+          <li><strong>PagerDuty / Datadog:</strong> Fire noisy alerts and dashboards, but leave 100% of root-cause correlation to sleepy humans.</li>
+          <li><strong>Generic AI Copilots:</strong> Chat over pasted snippets; no live MCP correlation, no sandbox proof, and no safe execution gate.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color: #10b981;">
+        <h3>What SentinelForge Does Better</h3>
+        <ul>
+          <li><strong>Closed-Loop Proof:</strong> Reproduces the bug and tests the fix in a sandbox <em>before</em> waking the human for approval.</li>
+          <li><strong>Compulsory Safety Gate:</strong> Zero blind production edits—every irreversible tool call shows exact diff, blast radius, and rollback plan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Differentiation</span><span>7 / 9</span></div>
+</div>
+
+<!-- Slide 8: Tech Stack & Feasibility -->
+<div class="slide">
+  <div>
+    <span class="tag">07 · Tech Stack, Feasibility &amp; 30-Hour Round 2 Plan</span>
+    <h2>Built to Run Today · Ready to Scale in Round 2</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Tech Stack</h3>
+        <ul>
+          <li><strong>Harness &amp; Backend:</strong> Node.js 20, TrueForge-aligned Orchestrator, Subprocess Sandbox</li>
+          <li><strong>Frontend:</strong> Tailwind CSS + Real-time Mission Control Dashboard</li>
+          <li><strong>Round 2 LLM &amp; Infra:</strong> TrueForge Open Harness tokens + GitHub/Prometheus MCPs + Daytona sandbox</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Build Plan, Risks &amp; Costs</h3>
+        <ul>
+          <li><strong>Round 1 (Built Now):</strong> Working 6-step prototype, 3 synthetic outages, live 503 recovery, Approval UI, &lt;2-min report.</li>
+          <li><strong>Round 2 (30 Hours):</strong> Wire live TrueForge SDK + real GitHub/Docker webhook sandbox.</li>
+          <li><strong>Cost &amp; Risk:</strong> $0 in R1 (synthetic data); mitigated API hallucination via Sandbox + Human Gate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SentinelForge · Feasibility</span><span>8 / 9</span></div>
+</div>
+
+<!-- Slide 9: Team Members -->
+<div class="slide">
+  <div>
+    <span class="tag">08 · Team Members</span>
+    <h2>Team: Abhishek G L</h2>
+    <div class="grid2" style="margin-top: 28px;">
+      <div class="card"><h3>Team Lead</h3><p>Name: Abhishek G L<br>Email: abhishekgl1659655@gmail.com<br>Phone: +91 7899434663<br>Organization: Cyient Ltd</p></div>
+      <div class="card"><h3>Member 1</h3><p>Name: Deepika J<br>Email: theartisticsoult@gmail.com<br>Phone: +91 7676178011<br>College: Sapthagiri College of Engineering, Bengaluru (2029)</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Code Relay 5.0 · WebnD, IIT Bhubaneswar</span><span>9 / 9</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "sentinelforge-incident-commander",
+  "version": "1.0.0",
+  "description": "SentinelForge: Autonomous Production Incident & Rollback Commander built for Code Relay 5.0 (Agentic AI & Automation Track)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.test.js"
+  },
+  "keywords": [
+    "trueforge",
+    "agentic-ai",
+    "incident-response",
+    "human-in-the-loop",
+    "mcp"
+  ],
+  "license": "MIT"
+}
